@@ -36,14 +36,14 @@ public class EgyptianPyramidsApp {
   // constructor to initialize the app and read commands
   public EgyptianPyramidsApp() {
     // read egyptian pharaohs
-    String pharaohFile = "/Users/jerom/Documents/GitHub/class-java/egyptian-pyramids/demo/src/main/java/com/egyptianExample/pharaoh.json";
+    String pharaohFile = "/Users/tomasrodriguez/Documents/college/SJCC/Spring 2026/CIS-055 Data Structures & Algorithms/Module 10/projects/nassefs-pyramid-app/pyramid-app/nassefs-pyramid-app/src/main/java/com/project/pharaoh.json";
     JSONArray pharaohJSONArray = JSONFile.readArray(pharaohFile);
 
     // create and intialize the pharaoh array
     initializePharaoh(pharaohJSONArray);
 
     // read pyramids
-    String pyramidFile = "/Users/jerom/Documents/GitHub/class-java/egyptian-pyramids/demo/src/main/java/com/egyptian/pyramid.json";
+    String pyramidFile = "/Users/tomasrodriguez/Documents/college/SJCC/Spring 2026/CIS-055 Data Structures & Algorithms/Module 10/projects/nassefs-pyramid-app/pyramid-app/nassefs-pyramid-app/src/main/java/com/project/pyramid.json";
     JSONArray pyramidJSONArray = JSONFile.readArray(pyramidFile);
 
     // create and initialize the pyramid array
@@ -165,7 +165,11 @@ public class EgyptianPyramidsApp {
     printMenuLine();
     System.out.printf("Command\t\tDescription\n");
     System.out.printf("-------\t\t---------------------------------------\n");
-    printMenuCommand('1', "List all the pharoahs");
+    printMenuCommand('1', "List all the pyramids");
+    printMenuCommand('2', "Displays a specific Egyptian pharaoh");
+    printMenuCommand('3', "List all the pyramids");
+    printMenuCommand('4', "Displays a specific pyramid");
+    printMenuCommand('5', "Displays a list of requested pyramids");
     printMenuCommand('q', "Quit");
     printMenuLine();
   }
