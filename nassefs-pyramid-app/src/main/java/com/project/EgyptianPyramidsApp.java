@@ -131,6 +131,20 @@ public class EgyptianPyramidsApp {
     }
   }
 
+  // print specific pharaoh
+  private void printSpecificPharaoh(Scanner scan) {
+    // pharaoh id
+    System.out.printf("Enter pharaoh ID: ");
+    Character pharaohId = menuGetCommand(scan);
+
+    // search array by index
+    Pharaoh pharaohInfo = pharaohArray[pharaohId];
+
+    // print pharaoh info
+    pharaohInfo.print();
+
+  }
+
   private Boolean executeCommand(Scanner scan, Character command) {
     Boolean success = true;
 
@@ -138,6 +152,8 @@ public class EgyptianPyramidsApp {
       case '1':
         printAllPharaoh();
         break;
+      case '2':
+        printSpecificPharaoh(scan);
       case 'q':
         System.out.println("Thank you for using Nassef's Egyptian Pyramid App!");
         break;
@@ -165,7 +181,7 @@ public class EgyptianPyramidsApp {
     printMenuLine();
     System.out.printf("Command\t\tDescription\n");
     System.out.printf("-------\t\t---------------------------------------\n");
-    printMenuCommand('1', "List all the pyramids");
+    printMenuCommand('1', "List all the pharaohs");
     printMenuCommand('2', "Displays a specific Egyptian pharaoh");
     printMenuCommand('3', "List all the pyramids");
     printMenuCommand('4', "Displays a specific pyramid");
