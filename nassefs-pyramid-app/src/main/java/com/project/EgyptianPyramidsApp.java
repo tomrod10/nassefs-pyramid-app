@@ -48,6 +48,9 @@ public class EgyptianPyramidsApp {
     String pyramidFile = "/Users/tomasrodriguez/Documents/college/SJCC/Spring 2026/CIS-055 Data Structures & Algorithms/Module 10/projects/nassefs-pyramid-app/pyramid-app/nassefs-pyramid-app/src/main/java/com/project/pyramid.json";
     JSONArray pyramidJSONArray = JSONFile.readArray(pyramidFile);
 
+    // create and initialize the contributors hashmap
+    initializeContributor(Contributors);
+
     // create and initialize the pyramid array
     initializePyramid(pyramidJSONArray);
 
@@ -94,7 +97,7 @@ public class EgyptianPyramidsApp {
       String[] contributors = new String[contributorsJSONArray.size()];
       for (int j = 0; j < contributorsJSONArray.size(); j++) {
         String c = contributorsJSONArray.get(j).toString();
-        contributors[j] = c;
+        contributors[j] = Contributors.get(c);
       }
 
       // add a new pyramid to array
@@ -156,7 +159,19 @@ public class EgyptianPyramidsApp {
   private void printAllPyramid() {
     for (int i = 0; i < pyramidArray.length; i++) {
       printMenuLine();
-      pyramidArray[i].print();
+      // print pyramid name
+      System.out.printf("Pyramid %s\n", pyramidArray[i].name);
+
+      // print pyramid id
+      System.out.printf("id: %d\n", pyramidArray[i].id);
+
+      // print pyramid contributors
+      String[] contributorArr = pyramidArray[i].contributors;
+      for (int j = 0; j < contributorArr.length; j++) {
+        int idx = j + 1;
+        System.out.printf("Contributor %d %s\n", idx, contributorArr[j]);
+      }
+
       printMenuLine();
     }
   }
