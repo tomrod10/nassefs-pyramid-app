@@ -136,7 +136,8 @@ public class EgyptianPyramidsApp {
     return command;
   }
 
-  private static Integer getId(Scanner scan, String msg) {
+  // gets id input from user and validates it
+  private static Integer getId(Scanner scan, String msg, Integer arrLen) {
     Integer Id = -1;
     Boolean isValid = false;
 
@@ -145,15 +146,15 @@ public class EgyptianPyramidsApp {
         System.out.printf("%s", msg);
         String rawInput = scan.nextLine();
 
-        if (rawInput.length() > 0) {
-          Id = Integer.parseInt(rawInput);
-          isValid = true;
-        } else {
-          System.out.println("Input cannot be empty, try again!");
+        Id = Integer.parseInt(rawInput);
+        isValid = (Id >= 0 && Id < arrLen);
+
+        if (!isValid) {
+          throw new ArrayIndexOutOfBoundsException();
         }
 
-      } catch (NumberFormatException e) {
-        System.out.println("Invalid ID, try again!");
+      } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+        System.out.printf("Invalid ID, try again!\n\n");
       }
     }
     return Id;
@@ -170,9 +171,7 @@ public class EgyptianPyramidsApp {
 
   // print specific pharaoh
   private void printSpecificPharaoh(Scanner scan) {
-    Integer pharaohId = getId(scan, "Enter pharaoh ID: ");
-    // System.out.printf("Enter pharaoh ID: ");
-    // Integer pharaohId = Character.getNumericValue(menuGetCommand(scan));
+    Integer pharaohId = getId(scan, "Enter pharaoh ID: ", pharaohArray.length);
     Pharaoh pharaoh = pharaohArray[pharaohId];
     pharaoh.print();
   }
@@ -196,8 +195,7 @@ public class EgyptianPyramidsApp {
   }
 
   private void printSpecificPyramid(Scanner scan) {
-    System.out.printf("Enter pyramid ID: ");
-    Integer pyramidId = Character.getNumericValue(menuGetCommand(scan));
+    Integer pyramidId = getId(scan, "Enter pyramid ID: ", pyramidArray.length);
     requestedPyramid.add(pyramidId);
     printPyramid(pyramidArray[pyramidId]);
   }
