@@ -1,5 +1,6 @@
 package com.project;
 
+import java.util.HashMap;
 import java.util.Scanner;
 
 import org.json.simple.JSONArray;
@@ -11,6 +12,7 @@ public class EgyptianPyramidsApp {
   // other structures or additional structures can be used
   protected Pharaoh[] pharaohArray;
   protected Pyramid[] pyramidArray;
+  protected HashMap<String, String> Contributors = new HashMap<>();
 
   public static void main(String[] args) {
     // create and start the app
@@ -101,6 +103,13 @@ public class EgyptianPyramidsApp {
     }
   }
 
+  // initialize contributors hashmap
+  private void initializeContributor(HashMap<String, String> Contributors) {
+    for (int i = 0; i < pharaohArray.length; i++) {
+      Contributors.put(pharaohArray[i].hieroglyphic, pharaohArray[i].name);
+    }
+  }
+
   // get a integer from a json object, and parse it
   private Integer toInteger(JSONObject o, String key) {
     String s = o.get(key).toString();
@@ -142,7 +151,14 @@ public class EgyptianPyramidsApp {
 
     // print pharaoh info
     pharaohInfo.print();
+  }
 
+  private void printAllPyramid() {
+    for (int i = 0; i < pyramidArray.length; i++) {
+      printMenuLine();
+      pyramidArray[i].print();
+      printMenuLine();
+    }
   }
 
   private Boolean executeCommand(Scanner scan, Character command) {
@@ -154,6 +170,10 @@ public class EgyptianPyramidsApp {
         break;
       case '2':
         printSpecificPharaoh(scan);
+        break;
+      case '3':
+        printAllPyramid();
+        break;
       case 'q':
         System.out.println("Thank you for using Nassef's Egyptian Pyramid App!");
         break;
