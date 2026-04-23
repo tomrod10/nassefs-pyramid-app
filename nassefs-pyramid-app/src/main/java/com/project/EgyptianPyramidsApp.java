@@ -150,30 +150,38 @@ public class EgyptianPyramidsApp {
     Character pharaohId = menuGetCommand(scan);
 
     // search array by index
-    Pharaoh pharaohInfo = pharaohArray[pharaohId];
+    Pharaoh pharaoh = pharaohArray[pharaohId];
 
     // print pharaoh info
-    pharaohInfo.print();
+    pharaoh.print();
+  }
+
+  private void printPyramid(Pyramid pyramid) {
+    System.out.printf("Pyramid %s\n", pyramid.name);
+
+    // print pyramid id
+    System.out.printf("id: %d\n", pyramid.id);
+
+    // print pyramid contributors
+    String[] contributorArr = pyramid.contributors;
+    for (int i = 0; i < contributorArr.length; i++) {
+      int idx = i + 1;
+      System.out.printf("Contributor %d %s\n", idx, contributorArr[i]);
+    }
   }
 
   private void printAllPyramid() {
     for (int i = 0; i < pyramidArray.length; i++) {
       printMenuLine();
-      // print pyramid name
-      System.out.printf("Pyramid %s\n", pyramidArray[i].name);
-
-      // print pyramid id
-      System.out.printf("id: %d\n", pyramidArray[i].id);
-
-      // print pyramid contributors
-      String[] contributorArr = pyramidArray[i].contributors;
-      for (int j = 0; j < contributorArr.length; j++) {
-        int idx = j + 1;
-        System.out.printf("Contributor %d %s\n", idx, contributorArr[j]);
-      }
-
+      printPyramid(pyramidArray[i]);
       printMenuLine();
     }
+  }
+
+  private void printSpecificPyramid(Scanner scan) {
+    System.out.printf("Enter pyramid ID: ");
+    Character pyramidId = menuGetCommand(scan);
+    printPyramid(pyramidArray[pyramidId]);
   }
 
   private Boolean executeCommand(Scanner scan, Character command) {
@@ -188,6 +196,9 @@ public class EgyptianPyramidsApp {
         break;
       case '3':
         printAllPyramid();
+        break;
+      case '4':
+        printSpecificPyramid(scan);
         break;
       case 'q':
         System.out.println("Thank you for using Nassef's Egyptian Pyramid App!");
